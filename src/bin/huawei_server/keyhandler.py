@@ -143,7 +143,7 @@ def checkContainNum(key):
     
 # 判断是否存在特殊文字
 def checkSymbol(key):
-    pattern = re.compile('[^z-z0-9A-Z]+')
+    pattern = re.compile('[^a-z0-9A-Z]+')
     match = pattern.findall(key)
     if match :
         return True

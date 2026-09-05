@@ -73,7 +73,7 @@ class CollectService:
         for collectComponent in collectComponents:
             
             if not deviceInfo.getComponents().has_key(collectComponent):
-                self._logger.error("service: collect device info failed. device config not has %s component in %s host." % (collectComponent, host.getHostName()));
+                self._logger.error("service: collect device info failed. device config does not have %s component in %s host." % (collectComponent, host.getHostName()));
                 serviceResult[collectComponent] = NAGIOS_ERROR_DEVICE_CONFIG_NOTINCLUDE;
             
             else:
@@ -101,8 +101,8 @@ class CollectService:
         elif "bulk" == deviceComponent.getMethod():
             return  channel.bulkCmd(0, 1, *tuple(nodeOids))
         else:
-            self._logger.error("service: collect device info failed， the %s  method of request is invalid." % (deviceComponent.getMethod()));
-            return ChannelResult(NAIGOS_ERROR_INVALID_METHOD);        
+            self._logger.error("service: collect device info failed, the %s  method of request is invalid." % (deviceComponent.getMethod()));
+            return ChannelResult(NAGIOS_ERROR_INVALID_METHOD);        
     
     #获取host设备采集信息
     def __getDeviceInfo(self, channel, host, device):

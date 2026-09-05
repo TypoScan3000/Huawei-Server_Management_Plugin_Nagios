@@ -99,7 +99,7 @@ def main(argv=None):
         
             service = CollectService(COLLECT_MODE_CMD_FILE, argv[2:]);
         else:
-            Logger.getInstance().error("main error: option param is invalid optoion : [%s]" % (argv[1]));
+            Logger.getInstance().error("main error: option param is invalid option : [%s]" % (argv[1]));
             return -1
         
         return service.start();
